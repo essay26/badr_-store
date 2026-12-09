@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream-100 font-sans text-[16px] leading-relaxed text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold leading-[1.25] text-olive-900;
+  }
+  a {
+    @apply transition-colors;
+  }
+  :focus-visible {
+    outline: 2px solid theme("colors.gold.500");
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: theme("colors.gold.300");
+    color: theme("colors.olive.950");
+  }
+  /* Phone numbers and prices keep left-to-right digits inside RTL text */
+  .ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-[15px] font-medium transition duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-olive-800 text-cream hover:bg-olive-900;
+  }
+  .btn-gold {
+    @apply bg-gold text-olive-950 hover:bg-gold-300;
+  }
+  .btn-outline {
+    @apply border border-olive-800/35 text-olive-900 hover:border-olive-800 hover:bg-olive-800 hover:text-cream;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-sm;
+  }
+  .btn-danger {
+    @apply border border-red-300 text-red-700 hover:bg-red-700 hover:text-white;
+  }
+  .field {
+    @apply w-full rounded-xl border border-beige-300 bg-cream-50 px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-olive-800/40 focus:border-olive-600 focus:ring-2 focus:ring-olive-600/20 disabled:opacity-60;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-olive-800;
+  }
+  .field-hint {
+    @apply mt-1 text-xs text-olive-800/60;
+  }
+  .section-y {
+    @apply py-16 sm:py-24;
+  }
+  /* The olive-and-gold hairline used as a quiet divider */
+  .rule-gold {
+    height: 1px;
+    background: linear-gradient(to left, transparent, theme("colors.gold.500"), transparent);
+    opacity: 0.55;
+  }
+  .hero-field {
+    background:
+      radial-gradient(60% 80% at 82% 38%, rgba(184, 150, 74, 0.16), transparent 70%),
+      linear-gradient(160deg, theme("colors.olive.900") 0%, theme("colors.olive.950") 100%);
+  }
+  .pattern-leaf {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 8c6 6 6 14 0 20-6-6-6-14 0-20zM28 28c6 6 6 14 0 20-6-6-6-14 0-20z' fill='none' stroke='%23b8964a' stroke-opacity='.28' stroke-width='1'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
