@@ -11,7 +11,7 @@ export async function createServerSupabase() {
       getAll() {
         return cookieStore.getAll();
       },
-      setAll(list:{name:string;value:string;options:parameters<typeof cookieStore.set>[2]}[]){
+      setAll(list:{name:string;value:string;options:Parameters<typeof cookieStore.set>[2]}[]){
         try {
           list.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
         } catch {
