@@ -3,6 +3,8 @@ import { createServerSupabase } from "@/lib/supabase/server";
 import { formatDate, formatNumber, formatPrice } from "@/lib/format";
 import type { Order } from "@/lib/types";
 import { StatusBadge } from "@/components/admin/ui";
+import { requirePerm, staffCan } from "@/lib/admin/staff";
+import { DashboardMoney } from "@/components/admin/erp/DashboardMoney";
 
 export const dynamic = "force-dynamic";
 
@@ -16,14 +18,14 @@ type Stats = {
 };
 
 export default async function AdminOverview() {
+  const staff = await requirePerm();
+  const can = (p: string) => staffCan(staff, p);
   const db = await createServerSupabase();
   const [{ data: stats }, { data: recent }] = await Promise.all([
-    db.rpc("admin_stats"),
-    db
-      .from("orders")
-      .select("id, order_code, customer_name, total, status, created_at")
-      .order("created_at", { ascending: false })
-      .limit(8),
+    can("dashboard.view") ? db.rpc("admin_stats") : Promise.resolve({ data: null }),
+    can("sales.view")
+      ? db.from("orders").select("id, order_code, customer_name, total, status, created_at").order("created_at", { ascending: false }).limit(8)
+      : Promise.resolve({ data: [] }),
   ]);
   const s = (stats ?? {}) as Partial<Stats>;
   const orders = (recent ?? []) as Pick<Order, "id" | "order_code" | "customer_name" | "total" | "status" | "created_at">[];
@@ -51,6 +53,19 @@ export default async function AdminOverview() {
         </div>
       )}
 
+      <DashboardMoney
+        f={{
+          sales: can("dashboard.view") || can("sales.view"),
+          cost: can("inventory.cost") || can("finance.view"),
+          finance: can("finance.view"),
+          inventory: can("inventory.view"),
+          custBal: can("customers.balances"),
+          supBal: can("suppliers.balances"),
+          expenses: can("expenses.view"),
+        }}
+      />
+
+      {can("dashboard.view") && (
       <div className="grid gap-5 sm:grid-cols-3">
         {cards.map((c) => (
           <div key={c.label} className="rounded-2xl border border-beige-200 bg-cream-50 p-6">
@@ -60,7 +75,9 @@ export default async function AdminOverview() {
           </div>
         ))}
       </div>
+      )}
 
+      {can("sales.view") && (
       <section className="rounded-2xl border border-beige-200 bg-cream-50">
         <div className="flex items-center justify-between border-b border-beige-200 p-5">
           <h2 className="font-display text-xl">آخر الطلبات</h2>
@@ -95,6 +112,7 @@ export default async function AdminOverview() {
           </div>
         )}
       </section>
+      )}
     </div>
   );
 }

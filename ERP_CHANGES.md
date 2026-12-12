@@ -1,0 +1,78 @@
+# ملفات جديدة/معدلة في مرحلة واجهة الـ ERP
+
+## معدلة
+- components/admin/AdminShell.tsx
+- app/admin/(panel)/layout.tsx
+- app/admin/(panel)/page.tsx
+- app/admin/login/page.tsx
+- lib/types.ts
+- components/admin/ui.tsx
+- صفحات المتجر القديمة: أضفنا فقط سطر requirePerm في أول كل صفحة (banners, categories, delivery, homepage, offers, settings, testimonials, products, orders)
+
+## جديدة
+- app/admin/(panel)/activity/page.tsx
+- app/admin/(panel)/banners/page.tsx
+- app/admin/(panel)/categories/page.tsx
+- app/admin/(panel)/customers/[id]/page.tsx
+- app/admin/(panel)/customers/page.tsx
+- app/admin/(panel)/delivery/page.tsx
+- app/admin/(panel)/expenses/page.tsx
+- app/admin/(panel)/filling/page.tsx
+- app/admin/(panel)/homepage/page.tsx
+- app/admin/(panel)/inventory/page.tsx
+- app/admin/(panel)/layout.tsx
+- app/admin/(panel)/no-access/page.tsx
+- app/admin/(panel)/offers/page.tsx
+- app/admin/(panel)/orders/[id]/page.tsx
+- app/admin/(panel)/orders/page.tsx
+- app/admin/(panel)/page.tsx
+- app/admin/(panel)/products/[id]/page.tsx
+- app/admin/(panel)/products/new/page.tsx
+- app/admin/(panel)/products/page.tsx
+- app/admin/(panel)/purchases/[id]/page.tsx
+- app/admin/(panel)/purchases/new/page.tsx
+- app/admin/(panel)/purchases/page.tsx
+- app/admin/(panel)/reports/page.tsx
+- app/admin/(panel)/returns/page.tsx
+- app/admin/(panel)/sales/[id]/invoice/page.tsx
+- app/admin/(panel)/sales/new/page.tsx
+- app/admin/(panel)/sales/page.tsx
+- app/admin/(panel)/settings/page.tsx
+- app/admin/(panel)/staff/actions.ts
+- app/admin/(panel)/staff/page.tsx
+- app/admin/(panel)/suppliers/[id]/page.tsx
+- app/admin/(panel)/suppliers/page.tsx
+- app/admin/(panel)/testimonials/page.tsx
+- app/admin/(panel)/treasury/page.tsx
+- app/admin/login/page.tsx
+- components/admin/erp/ActivityLog.tsx
+- components/admin/erp/CustomerDetail.tsx
+- components/admin/erp/CustomerForm.tsx
+- components/admin/erp/CustomersList.tsx
+- components/admin/erp/DashboardMoney.tsx
+- components/admin/erp/ExpenseManager.tsx
+- components/admin/erp/FillingManager.tsx
+- components/admin/erp/InventoryManager.tsx
+- components/admin/erp/InventoryStocktake.tsx
+- components/admin/erp/InvoiceView.tsx
+- components/admin/erp/PurchaseDetail.tsx
+- components/admin/erp/PurchaseForm.tsx
+- components/admin/erp/PurchaseList.tsx
+- components/admin/erp/PurchaseShared.tsx
+- components/admin/erp/ReportsView.tsx
+- components/admin/erp/ReturnsManager.tsx
+- components/admin/erp/SaleForm.tsx
+- components/admin/erp/SalesList.tsx
+- components/admin/erp/StaffManager.tsx
+- components/admin/erp/SupplierDetail.tsx
+- components/admin/erp/SupplierList.tsx
+- components/admin/erp/TreasuryView.tsx
+- components/admin/erp/inventoryShared.ts
+- lib/admin/csv.ts
+- lib/admin/erp-dates.ts
+- lib/admin/erp-fetch.ts
+- lib/admin/labels.ts
+- lib/admin/staff.ts
+- lib/admin/{nav,rpc,labels}.ts components/admin/DataState.tsx "app/admin/(panel)/no-access/page.tsx"
+
+## لم نلمسها: middleware.ts و lib/supabase/server.ts (نسختك على GitHub تبقى كما هي)

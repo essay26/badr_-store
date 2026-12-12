@@ -1,3 +1,4 @@
+import { requirePerm } from "@/lib/admin/staff";
 import { notFound } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { ProductEditor } from "@/components/admin/ProductEditor";
@@ -6,6 +7,7 @@ import type { Category, Product } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
+  await requirePerm("products.edit");
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const db = await createServerSupabase();

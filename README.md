@@ -10,6 +10,10 @@ Built with **Next.js 15 (App Router) + Tailwind CSS 3 + Supabase** (database, lo
 > (`preview/index.html`). The first `npm install && npm run dev` on your machine is the first real run of the Next.js
 > code — if anything fails, send me the error text and I will fix it.
 
+> **ERP upgrade (inventory, CRM, sales, finance, staff):** database part is in `supabase/migrations/` (start with `RUN_MIGRATIONS_AR.md`; always run the backup in `supabase/backup/` first).
+
+> **Complete beginner?** Open `BEGINNER_GUIDE.md` instead: every click explained in plain language.
+
 ---
 
 ## 1. What you get

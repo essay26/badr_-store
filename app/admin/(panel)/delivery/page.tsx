@@ -1,3 +1,4 @@
+import { requirePerm } from "@/lib/admin/staff";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { PageTitle } from "@/components/admin/ui";
 import { DeliveryManager } from "@/components/admin/DeliveryManager";
@@ -6,6 +7,7 @@ import type { Governorate } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export default async function AdminDeliveryPage() {
+  await requirePerm("store.manage");
   const db = await createServerSupabase();
   const { data } = await db
     .from("governorates")

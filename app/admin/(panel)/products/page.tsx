@@ -1,3 +1,4 @@
+import { requirePerm } from "@/lib/admin/staff";
 import Link from "next/link";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { PageTitle } from "@/components/admin/ui";
@@ -6,6 +7,7 @@ import { ProductsManager, type ProductRow } from "@/components/admin/ProductsMan
 export const dynamic = "force-dynamic";
 
 export default async function AdminProductsPage() {
+  await requirePerm("products.view");
   const db = await createServerSupabase();
   const { data } = await db
     .from("products")
