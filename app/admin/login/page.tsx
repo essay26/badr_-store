@@ -21,6 +21,8 @@ export default function AdminLoginPage() {
       setError("البريد الإلكتروني أو كلمة المرور غير صحيحة.");
       return;
     }
+    // Record the login in the activity log (best effort; never blocks sign-in).
+    try { await getBrowserSupabase().rpc("log_login"); } catch { /* ignore */ }
     router.replace("/admin");
     router.refresh();
   }

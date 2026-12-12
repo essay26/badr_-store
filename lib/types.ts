@@ -137,7 +137,7 @@ export type Testimonial = {
   sort_order: number;
 };
 
-export type OrderStatus = "pending" | "confirmed" | "shipped" | "delivered" | "cancelled";
+export type OrderStatus = "pending" | "confirmed" | "preparing" | "shipped" | "delivered" | "cancelled";
 
 export type Order = {
   id: string;
@@ -212,9 +212,10 @@ export type PlacedOrder = Quote & {
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   pending: "قيد الانتظار",
   confirmed: "تم التأكيد",
+  preparing: "قيد التجهيز",
   shipped: "تم الشحن",
   delivered: "تم التسليم",
   cancelled: "ملغي",
 };
 
-export const ORDER_STATUSES: OrderStatus[] = ["pending", "confirmed", "shipped", "delivered", "cancelled"];
+export const ORDER_STATUSES: OrderStatus[] = ["pending", "confirmed", "preparing", "shipped", "delivered", "cancelled"];

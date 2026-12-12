@@ -1,3 +1,4 @@
+import { requirePerm } from "@/lib/admin/staff";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { DEFAULT_SETTINGS } from "@/lib/data";
 import { PageTitle } from "@/components/admin/ui";
@@ -7,6 +8,7 @@ import type { Settings } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export default async function AdminSettingsPage() {
+  await requirePerm("store.manage");
   const db = await createServerSupabase();
   const { data } = await db.from("settings").select("*").eq("id", 1).maybeSingle();
   return (

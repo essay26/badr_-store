@@ -5,19 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { CloseIcon, MenuIcon } from "@/components/store/icons";
-
-const NAV = [
-  { href: "/admin", label: "نظرة عامة", exact: true },
-  { href: "/admin/orders", label: "الطلبات" },
-  { href: "/admin/products", label: "المنتجات" },
-  { href: "/admin/categories", label: "التصنيفات" },
-  { href: "/admin/delivery", label: "التوصيل" },
-  { href: "/admin/offers", label: "العروض والخصومات" },
-  { href: "/admin/homepage", label: "الصفحة الرئيسية" },
-  { href: "/admin/banners", label: "البانرات" },
-  { href: "/admin/testimonials", label: "آراء العملاء" },
-  { href: "/admin/settings", label: "إعدادات المتجر" },
-];
+import { NAV_GROUPS, canSee } from "@/lib/admin/nav";
+import { ROLE_LABELS } from "@/lib/admin/labels";
 
 export function SignOutButton({ className = "" }: { className?: string }) {
   const router = useRouter();
@@ -36,23 +25,32 @@ export function SignOutButton({ className = "" }: { className?: string }) {
   );
 }
 
-export function AdminShell({ email, children }: { email: string; children: ReactNode }) {
+export function AdminShell({ email, name, role = "owner", permissions = [], children }: { email: string; name?: string | null; role?: string; permissions?: string[]; children: ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
 
   const nav = (
-    <nav aria-label="لوحة التحكم" className="flex flex-col gap-1">
-      {NAV.map((n) => {
-        const active = n.exact ? pathname === n.href : pathname.startsWith(n.href);
+    <nav aria-label="لوحة التحكم" className="flex flex-col gap-4">
+      {NAV_GROUPS.map((g) => {
+        const items = g.items.filter((n) => canSee(n, role, permissions));
+        if (items.length === 0) return null;
         return (
-          <Link
-            key={n.href}
-            href={n.href}
-            className={`rounded-xl px-4 py-2.5 text-[15px] transition ${active ? "bg-gold text-olive-950 font-medium" : "text-cream/80 hover:bg-olive-800 hover:text-cream"}`}
-          >
-            {n.label}
-          </Link>
+          <div key={g.title} className="flex flex-col gap-1">
+            <p className="px-4 pb-1 text-xs text-cream/45">{g.title}</p>
+            {items.map((n) => {
+              const active = n.exact ? pathname === n.href : pathname.startsWith(n.href);
+              return (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  className={`rounded-xl px-4 py-2 text-[15px] transition ${active ? "bg-gold text-olive-950 font-medium" : "text-cream/80 hover:bg-olive-800 hover:text-cream"}`}
+                >
+                  {n.label}
+                </Link>
+              );
+            })}
+          </div>
         );
       })}
     </nav>
@@ -68,6 +66,7 @@ export function AdminShell({ email, children }: { email: string; children: React
         {nav}
         <div className="mt-auto space-y-3 border-t border-cream/10 pt-5 text-sm">
           <Link href="/" target="_blank" className="block text-cream/75 hover:text-gold-300">عرض المتجر ↗</Link>
+          <p className="truncate text-xs text-cream/60">{name ? `${name} — ` : ""}{ROLE_LABELS[role] ?? role}</p>
           <p className="ltr truncate text-xs text-cream/45">{email}</p>
           <SignOutButton className="text-cream/75 hover:text-gold-300" />
         </div>

@@ -84,6 +84,7 @@ export function NoticeBar({ notice }: { notice: Notice }) {
 const STATUS_STYLE: Record<OrderStatus, string> = {
   pending: "bg-amber-100 text-amber-900",
   confirmed: "bg-sky-100 text-sky-900",
+  preparing: "bg-violet-100 text-violet-900",
   shipped: "bg-indigo-100 text-indigo-900",
   delivered: "bg-olive-100 text-olive-800",
   cancelled: "bg-red-100 text-red-800",
